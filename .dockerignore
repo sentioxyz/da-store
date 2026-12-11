@@ -1,0 +1,12 @@
+# Keep the build context small and deterministic. A local vendor/ (from
+# `go mod vendor`) is excluded so the image always builds from go.mod/go.sum.
+vendor/
+.git
+.github
+bin/
+/da-store
+*.test
+.DS_Store
+docs/
+demo/
+*.md
