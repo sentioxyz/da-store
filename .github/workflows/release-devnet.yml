@@ -8,7 +8,10 @@ on:
 
 jobs:
   docker-push:
-    runs-on: [self-hosted]
+    # GitHub-hosted, like ci.yml. A public repository should not hand its jobs
+    # to self-hosted runners, and actions/checkout v6 and later fail to
+    # authenticate on a runner whose work directory is a symlink.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
